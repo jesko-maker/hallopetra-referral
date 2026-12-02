@@ -58,7 +58,7 @@ def build(img_src):
 <td style="{F};font-size:23px;font-weight:bold;color:{INK};line-height:30px">Hallo<span style="color:{BLUE}">Petra</span></td></tr></table>
 {sp(24)}{eyebrow("MORGEN · DONNERSTAG · 12:00 UHR", BLUE)}{sp(12)}
 <p class="h1" style="margin:0;padding:0;{F};font-size:39px;line-height:43px;color:{INK};letter-spacing:-1.3px;font-weight:bold">Morgen setzt sich Petra<br/>an deinen<br/><span style="color:{BLUE}">Computer.</span></p>
-{sp(18)}{p("Am Telefon ist sie schon für dich da, auf dem Handy auch. Morgen um 12 Uhr startet Petra Desktop. Dann erledigt sie Aufgaben direkt an deinem Büro-PC, auch wenn du gar nicht im Büro bist.")}
+{sp(18)}{p("Am Telefon ist sie schon für dich da, auf dem Handy auch. Morgen um 12 Uhr startet Petra Desktop.")}
 </td></tr>
 <tr><td bgcolor="#2b45d4" style="padding:0;background-color:#2b45d4;line-height:0;font-size:0">
 <img alt="Petra schaut neugierig durch eine Lupe: Noch 1 Tag" src="{img_src}" width="660" style="display:block;border:0;width:100%;max-width:660px;height:auto"/></td></tr>
@@ -68,23 +68,20 @@ def build(img_src):
 </td></tr>"""
 
     main = f"""<tr><td class="pad" bgcolor="#ffffff" style="padding:32px 30px;background-color:#ffffff">
-{eyebrow("SO SIEHT DAS AUS")}{sp(10)}
-{p("Du bist auf der Baustelle.<br/>Petra sitzt am Büro-PC.", 27, 33, INK, "font-weight:bold;letter-spacing:-0.5px")}{sp(16)}
-{p("Ein Angebot muss raus, aber du stehst gerade im Heizungskeller. Du schreibst Petra in der App:")}{sp(16)}
-{bubble("Leg in TAIFUN das Angebot für Familie Schneider an. Heizungstausch, Artikel HZ-100 bis HZ-400.")}{sp(10)}
-{bubble("<strong>Erledigt am Büro-PC.</strong> Das Angebot für Familie Schneider liegt in TAIFUN bereit, vier Positionen. Nicht gedruckt, nicht verschickt.", me=False)}{sp(18)}
-{p("Petra sucht den Kunden, legt das Angebot Position für Position an, so wie du es auch machen würdest, und meldet sich im selben Chat zurück. Du prüfst es nur noch und schickst es raus.")}{sp(14)}
-{p("<strong style='color:#0f1a3c'>TAIFUN ist nur ein Beispiel.</strong> Petra klickt und tippt in deinen Programmen wie ein Mensch, auch in Software ohne Schnittstelle, in Word, Excel und in deinen Ordnern.")}{sp(22)}
+{eyebrow("STELL DIR VOR")}{sp(10)}
+{p("Petra setzt sich an<br/>deinen Schreibtisch.", 30, 36, INK, "font-weight:bold;letter-spacing:-0.6px")}{sp(16)}
+{p("Genau das geht ab morgen. Petra arbeitet direkt auf deinem Rechner. Sie öffnet deine Dateien, geht in dein Rechnungsprogramm oder deine Branchensoftware und erledigt dort Aufgaben für dich.", 17, 27)}
+{sp(34)}{eyebrow("SO EINFACH GEHT'S")}{sp(8)}
+{feat("01", "Du sagst Petra, was du brauchst.", "„Erstell ein Angebot für Familie Schneider, Heizungstausch.“ Am Rechner oder unterwegs in der App.")}
+{sp(10)}{feat("02", "Petra geht in deine Software.", "Sie öffnet dein Programm und legt das Angebot an, so wie du es auch machen würdest.")}
+{sp(10)}{feat("03", "Du prüfst und schickst ab.", "Petra sagt dir Bescheid, sobald das Angebot fertig ist.")}
+{sp(34)}{p("So sieht das in 70 Sekunden aus:", 15, 23, INK, "font-weight:bold")}{sp(12)}
 <a href="{DESK}#video" target="_blank" style="text-decoration:none"><img alt="Video ansehen: Auftrag vom Handy, Petra arbeitet am Büro-PC. 1 Minute 10 Sekunden." src="{VIDEO_THUMB}" width="600" style="display:block;border:0;width:100%;max-width:600px;height:auto;border-radius:14px"/></a>
 {sp(10)}<p style="margin:0;padding:0;{F};font-size:14px;line-height:22px;text-align:center;color:{INK}">&#9654; <a href="{DESK}#video" target="_blank" style="color:{BLUE};text-decoration:none;font-weight:bold">Ganzes Video ansehen (1:10)</a></p>
-{sp(34)}{eyebrow("WAS PETRA AM RECHNER SONST NOCH MACHT")}{sp(8)}
-{feat("01", "Dateien finden und sortieren", "„Such mir alle Rechnungen von Müller raus und leg sie in einen Ordner.“ Petra findet, öffnet, benennt um und räumt auf.")}
-{sp(8)}{feat("02", "Sprechen statt tippen", "Taste halten, sprechen, loslassen. Der Text steht sauber in Outlook, Word oder deiner Branchensoftware, mit euren Fachbegriffen.")}
-{sp(8)}{feat("03", "Fragen, was auf dem Bildschirm steht", "„Was will der Kunde in dieser Mail? Schreib eine Antwort.“ Petra kennt deine Anrufe, Kontakte und Termine. Den Text fügt sie erst ein, wenn du ihn bestätigst.")}
 {sp(28)}
 <table width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation"><tr><td bgcolor="#f4f6fc" style="background-color:#f4f6fc;border-radius:14px;padding:18px 20px">
 {p("Gut zu wissen", 14, 21, INK, "font-weight:bold")}{sp(4)}
-{p("Petra arbeitet nur, wenn du ihr einen Auftrag gibst, und schickt nichts von selbst ab. Damit sie am Büro-PC loslegen kann, muss der Rechner an und entsperrt sein. Die Desktop-App gehört zu Petra 2.0.", 14, 22)}
+{p("Petra arbeitet nur auf deinen Auftrag und schickt nichts von selbst ab. Der Rechner muss dafür an und entsperrt sein. Die Desktop-App gehört zu Petra 2.0.", 14, 22)}
 </td></tr></table>
 {sp(26)}
 <table width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation"><tr><td align="center" bgcolor="#2b45d4" style="background-color:#2b45d4;border-radius:12px;padding:17px 18px;text-align:center">
@@ -105,11 +102,11 @@ def b64(path, mime):
 
 
 if __name__ == "__main__":
-    html = build(GH + "desktop-countdown-1-tag.jpg")
+    html = build(GH + "desktop-countdown-1-tag-v2.jpg")
     assert "–" not in html.split("<body")[1], "Gedankenstrich im Text"
     open(os.path.join(ROOT, "newsletter-desktop-1-tag-resend.html"), "w").write(html)
     import urllib.request
-    loc = build(b64(os.path.join(ROOT, "desktop-countdown-1-tag.jpg"), "image/jpeg"))
+    loc = build(b64(os.path.join(ROOT, "desktop-countdown-1-tag-v2.jpg"), "image/jpeg"))
     loc = loc.replace(GH + "petra-face-nobg.png", b64(os.path.join(ROOT, "petra-face-nobg.png"), "image/png"))
     thumb = urllib.request.urlopen(VIDEO_THUMB).read()
     loc = loc.replace(VIDEO_THUMB, "data:image/png;base64," + base64.b64encode(thumb).decode())
