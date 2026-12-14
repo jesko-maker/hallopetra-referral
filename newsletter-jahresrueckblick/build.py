@@ -6,7 +6,7 @@ import base64, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 GH = "https://raw.githubusercontent.com/jesko-maker/hallopetra-referral/main/"
-IMG = "jahresrueckblick-2026.jpg"          # ChatGPT-Bild, liegt nach Freigabe im Repo-Root
+IMG = "jahresrueckblick-2026-v2.jpg"          # ChatGPT-Bild, liegt nach Freigabe im Repo-Root
 FALLBACK_LINK = "https://app.hallopetra.de/dashboard/jahresrueckblick"
 LINK = "{{{contact.jr_link}}}"  # Fallback als fallback_value der Property
 ANRUFE = "{{{contact.jr_anrufe}}}"
