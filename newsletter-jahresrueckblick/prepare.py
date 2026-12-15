@@ -38,6 +38,11 @@ def werktage(von, bis):
 
 rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8"), delimiter=";"))
 cnt = collections.Counter(r["email"].strip().lower() for r in rows if r["email"].strip())
+aktiv = lambda r: r["paket"] != "kein aktives Abo" and "gekündigt" not in r["paket"]
+haupt = {}  # je Adresse nur der aktive Betrieb mit den meisten Anrufen
+for r in rows:
+    e = r["email"].strip().lower()
+    if e and aktiv(r) and (e not in haupt or int(r["anrufe"]) > int(haupt[e]["anrufe"])): haupt[e] = r
 out = []
 for r in rows:
     a, s = int(r["anrufe"]), int(r["gespraechssekunden"])
@@ -87,10 +92,10 @@ for r in rows:
     grund = ""
     e = r["email"].strip().lower()
     if not e: grund = "keine E-Mail/Link"
-    elif cnt[e] > 1: grund = f"Adresse {cnt[e]}x in Liste"
+    elif cnt[e] > 1 and haupt.get(e) is not r: grund = f"Dublette, Hauptbetrieb: {haupt[e]['betrieb'] if e in haupt else '?'}"
     elif r["paket"] == "kein aktives Abo": grund = "kein aktives Abo"
     elif "gekündigt" in r["paket"]: grund = "gekündigt zum Laufzeitende"
-    elif "taifun software" in r["betrieb"].lower(): grund = "Partner/Demo (TAIFUN)"
+    elif "taifun software" in r["betrieb"].lower() or e.endswith("@oneqrew.com"): grund = "Partner (TAIFUN/OneQrew)"
     elif "gebounct" in r.get("hinweis", ""): grund = "Adresse früher gebounct"
     elif "abbestellt" in r.get("hinweis", ""): grund = "INSIGHTS abbestellt (prüfen)"
     out.append(dict(company_id=r["company_id"], betrieb=r["betrieb"], email=e, gruppe=g, typ=typ,
