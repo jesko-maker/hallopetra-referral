@@ -4,12 +4,12 @@ Aufruf: python3 prepare.py <edgar.csv> <out.csv>
 Regeln (nach Persona-Tests 15.12.2026):
 - Zahl 1: Anrufe. Bei Start ab Februar 2026: "seit eurem Start im <Monat>".
 - Zahl 2:
-  * Stunden nur, wenn groß UND gegen den Paketpreis tragfähig (Std >= 80 und Std x 30 EUR >= Jahrespreis)
+  * Stunden nur, wenn groß UND gegen den Paketpreis tragfähig (Std >= 120 und Std x 30 EUR >= Jahrespreis)
   * sonst Anrufe außerhalb der Öffnungszeiten, wenn >= 30 und >= 15 % der Anrufe
-  * sonst neue Anrufer mit Name, Nummer, Anliegen (>= 10)
-  * sonst Termine (>= 5)
-  * sonst Anrufe pro Werktag
-- Neukunden (Start ab 1.9.): eigene Überschrift "Euer Start mit Petra.", Zahl 2 = Anrufe pro Werktag (keine Hochrechnung).
+  * sonst neue Anrufer mit Name, Nummer, Anliegen (>= 20 und >= 5 %)
+  * sonst Termine (>= 10)
+  * sonst Termine/Notfälle (>= 10), sonst nicht anschreiben
+- Neukunden (Start ab 1.9.): eigene Überschrift "Euer Start mit Petra.", gleiche Zahl-2-Logik ohne Stunden (keine Hochrechnung).
 - "ordentlich geklingelt" nur ab 1.000 Anrufen.
 """
 import csv, sys, datetime as dt, collections
@@ -66,32 +66,28 @@ for r in rows:
     w1 = de(a)
     l1 = f"Anrufe seit eurem Start im {MON[first.month-1]}." if unterjaehrig else "Anrufe hat Petra für euch angenommen."
     fn = "Gezählt wurden eingehende Anrufe bis 13. Dezember 2026."
-    if not neu and std >= 80 and std * 30 >= preis(r["paket"]) * 12:
+    nf = int(r.get("notfaelle") or 0)
+    if not neu and std >= 120 and std * 30 >= preis(r["paket"]) * 12:
         typ = "stunden"; w2 = f"rund {de(std)} Std."
         wochen = round(std / 40)
-        l2 = f"Arbeitszeit hat sie euch abgenommen. Das sind rund {wochen} Arbeitswochen." if wochen >= 2 else "Arbeitszeit hat sie euch abgenommen."
+        l2 = f"Arbeitszeit hat sie euch abgenommen. Das sind rund {wochen} Arbeitswochen."
         fn += " Die Arbeitszeit ist geschätzt aus Gesprächszeit und Nacharbeit."
-    elif neu and pro_wt >= 2:
-        typ = "werktag"; w2 = "rund " + dez(round(pro_wt, 1) if pro_wt < 10 else round(pro_wt)); l2 = "Anrufe pro Werktag hat Petra für euch übernommen."
-    elif ao >= 30 and ao / a >= 0.15:
+    elif ao >= 30 and (ao / a >= 0.15 or ao >= 150):
         typ = "ausserhalb"; w2 = de(ao); l2 = "davon kamen außerhalb eurer Öffnungszeiten."
-    elif nk >= 10:
+    elif nk >= 20 and nk / a >= 0.05:
         typ = "kontakte"; w2 = de(nk); l2 = "neue Anrufer hat Petra mit Name, Nummer und Anliegen notiert."
-    elif te >= 5:
+    elif te >= 10:
         typ = "termine"; w2 = de(te); l2 = "Termine hat Petra direkt für euch gebucht."
+    elif nf >= 10:
+        typ = "notfaelle"; w2 = de(nf); l2 = "Notfälle hat Petra erkannt und an euch weitergegeben."
     else:
-        nf = int(r.get("notfaelle") or 0)
-        best = max([(ao, "ausserhalb", "davon kamen außerhalb eurer Öffnungszeiten."), (nk, "kontakte", "neue Anrufer hat Petra mit Name, Nummer und Anliegen notiert."),
-                    (te, "termine", "Termine hat Petra direkt für euch gebucht."), (nf, "notfaelle", "Notfälle hat Petra erkannt und an euch weitergegeben.")])
-        if best[0] >= 5 and pro_wt < 2:
-            typ, w2, l2 = best[1], de(best[0]), best[2]
-        else:
-            typ = "werktag"; w2 = "rund " + dez(round(pro_wt, 1)); l2 = "Anrufe pro Werktag hat Petra für euch übernommen."
+        typ = "schwach"; w2 = l2 = ""
     if g == "A" and typ != "stunden": g = "B"
 
     grund = ""
     e = r["email"].strip().lower()
-    if not e: grund = "keine E-Mail/Link"
+    if typ == "schwach": grund = "keine aussagekräftige zweite Zahl"
+    elif not e: grund = "keine E-Mail/Link"
     elif cnt[e] > 1 and haupt.get(e) is not r: grund = f"Dublette, Hauptbetrieb: {haupt[e]['betrieb'] if e in haupt else '?'}"
     elif r["paket"] == "kein aktives Abo": grund = "kein aktives Abo"
     elif "gekündigt" in r["paket"]: grund = "gekündigt zum Laufzeitende"
